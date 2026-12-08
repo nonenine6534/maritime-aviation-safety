@@ -7,3 +7,4 @@ Daily safety software projects for ships and aircraft — collision avoidance, a
 | Fecha | Proyecto | Lenguaje | Descripción |
 |---|---|---|---|
 | 2026-12-07 | [Alarma de colisión CPA/TCPA para barcos](2026-12-07-alarma-colision-cpa-tcpa/) | Python | Calcula CPA y TCPA entre buques y avisa antes de una colisión. |
+| 2026-12-08 | [Simulador de aviso de resolución tipo TCAS](2026-12-08-simulador-tcas-resolucion/) | JavaScript | Detecta conflictos entre aeronaves y emite avisos TA/RA tipo TCAS. |
