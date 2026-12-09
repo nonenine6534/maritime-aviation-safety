@@ -1,0 +1,26 @@
+# Datos AIS de ejemplo (formato simplificado: mmsi,fecha_hora,lat,lon,sog,cog)
+# Fecha en UTC, lat/lon en grados decimales, SOG en nudos, COG en grados.
+# Cada buque de ejemplo muestra un caso distinto:
+#   636019001 buque normal, navegando sin problemas
+#   636019002 salto de posición (teletransporte imposible)
+#   636019003 velocidad informada imposible (85 nudos)
+#   636019004 silencio AIS de 45 minutos (posible AIS apagado)
+#   636019005 giro brusco de 180 grados en 2 minutos
+#   636019006 mismo MMSI en dos sitios a la vez (duplicado / spoofing)
+#   636019007 posición inválida (0, 0)
+636019001,2026-12-09T08:00:00Z,23.00,-82.40,12,0
+636019001,2026-12-09T08:05:00Z,23.02,-82.40,12,0
+636019001,2026-12-09T08:10:00Z,23.04,-82.40,12,0
+636019001,2026-12-09T08:15:00Z,23.06,-82.40,12,0
+636019002,2026-12-09T08:00:00Z,23.00,-82.40,12,0
+636019002,2026-12-09T08:05:00Z,24.70,-82.40,12,0
+636019002,2026-12-09T08:10:00Z,24.72,-82.40,12,0
+636019003,2026-12-09T08:00:00Z,23.10,-82.50,85,90
+636019004,2026-12-09T08:00:00Z,23.20,-82.30,12,0
+636019004,2026-12-09T08:45:00Z,23.44,-82.30,12,0
+636019005,2026-12-09T08:00:00Z,23.00,-82.40,15,0
+636019005,2026-12-09T08:02:00Z,22.9917,-82.40,15,180
+636019006,2026-12-09T08:00:00Z,23.00,-82.40,12,0
+636019006,2026-12-09T08:00:30Z,23.80,-82.40,12,0
+636019006,2026-12-09T08:05:00Z,23.82,-82.40,12,0
+636019007,2026-12-09T08:00:00Z,0.00,0.00,0,0
