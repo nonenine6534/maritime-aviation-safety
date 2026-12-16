@@ -15,3 +15,5 @@ Daily safety software projects for ships and aircraft — collision avoidance, a
 | 2026-12-13 | [Predictor de deriva de hombre al agua](2026-12-13-predictor-deriva-hombre-al-agua/) | Python | Estima el datum y el área de búsqueda de una persona caída al mar según la corriente y el viento. |
 | 2026-12-14 | [Alerta de incursión en pista](2026-12-14-alerta-incursion-pista/) | JavaScript | Detecta ocupación sin autorización y entradas previstas en pista antes de una colisión en tierra. |
 | 2026-12-15 | [Monitor de esfuerzo del casco](2026-12-15-monitor-esfuerzo-casco/) | C++ | Convierte lecturas de galgas en cubierta y quilla en esfuerzo del casco, detecta quebranto/arrufo y avisa antes de llegar al límite elástico del acero. 
+| 2026-12-16 | [Analizador de NOTAM con alertas](2026-12-16-analizador-notam-alertas/) | Python | Filtra NOTAM por aeropuerto y ventana de vuelo y alerta por severidad (pista cerrada, ILS fuera de servicio, peligro de aves). |
+
