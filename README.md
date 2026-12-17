@@ -16,4 +16,6 @@ Daily safety software projects for ships and aircraft — collision avoidance, a
 | 2026-12-14 | [Alerta de incursión en pista](2026-12-14-alerta-incursion-pista/) | JavaScript | Detecta ocupación sin autorización y entradas previstas en pista antes de una colisión en tierra. |
 | 2026-12-15 | [Monitor de esfuerzo del casco](2026-12-15-monitor-esfuerzo-casco/) | C++ | Convierte lecturas de galgas en cubierta y quilla en esfuerzo del casco, detecta quebranto/arrufo y avisa antes de llegar al límite elástico del acero. 
 | 2026-12-16 | [Analizador de NOTAM con alertas](2026-12-16-analizador-notam-alertas/) | Python | Filtra NOTAM por aeropuerto y ventana de vuelo y alerta por severidad (pista cerrada, ILS fuera de servicio, peligro de aves). |
+| 2026-12-17 | [Asesor de reglas COLREGs](2026-12-17-asesor-reglas-colregs/) | JavaScript | Clasifica encuentros entre buques según las reglas COLREGs 13, 14, 15/17 y 19 e indica quién debe ceder el paso. |
+
 
