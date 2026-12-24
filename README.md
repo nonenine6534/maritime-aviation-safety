@@ -23,3 +23,5 @@ Daily safety software projects for ships and aircraft — collision avoidance, a
 | 2026-12-21 | [Detector de aguas someras por sonda](2026-12-21-detector-aguas-someras-sonda/) | C++ | Calcula el resguardo bajo la quilla desde la ecosonda, detecta el fondo que se hace somero y avisa con minutos de antelación para evitar la varada. |
 | 2026-12-22 | [Índice de riesgo de impacto de aves](2026-12-22-indice-riesgo-impacto-aves/) | Python | Índice 0-100 de riesgo de bird strike por masa, bandada, altura, fase, velocidad, migración, hora y hábitat, con recomendaciones operativas. |
 | 2026-12-23 | [Calculadora de riesgo de fatiga de tripulaciones](2026-12-23-calculadora-riesgo-fatiga-tripulaciones/) | JavaScript | Estima el riesgo de fatiga de un tripulante (0-100) y comprueba los mínimos de descanso STCW. 
+| 2026-12-24 | [Calculadora de carga y centrado de avión](2026-12-24-calculadora-carga-centrado-avion/) | C++ | Comprueba pesos máximos y centro de gravedad (ZFW/TOW/LW) antes del despegue. |
+
