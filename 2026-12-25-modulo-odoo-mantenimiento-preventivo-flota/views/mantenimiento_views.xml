@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_embarcacion_tree" model="ir.ui.view">
+        <field name="name">flota.embarcacion.tree</field>
+        <field name="model">flota.embarcacion</field>
+        <field name="arch" type="xml">
+            <tree string="Embarcaciones">
+                <field name="name"/>
+                <field name="matricula"/>
+                <field name="tipo"/>
+                <field name="horas_motor"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_embarcacion_form" model="ir.ui.view">
+        <field name="name">flota.embarcacion.form</field>
+        <field name="model">flota.embarcacion</field>
+        <field name="arch" type="xml">
+            <form string="Embarcación">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="matricula"/>
+                        <field name="tipo"/>
+                        <field name="horas_motor"/>
+                    </group>
+                    <notebook>
+                        <page string="Mantenimiento preventivo">
+                            <field name="tarea_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="criticidad"/>
+                                    <field name="fecha_limite"/>
+                                    <field name="limite_horas"/>
+                                    <field name="estado"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tarea_tree" model="ir.ui.view">
+        <field name="name">flota.mantenimiento.preventivo.tree</field>
+        <field name="model">flota.mantenimiento.preventivo</field>
+        <field name="arch" type="xml">
+            <tree string="Mantenimiento preventivo"
+                  decoration-danger="estado == 'vencido'"
+                  decoration-warning="estado == 'proximo'">
+                <field name="name"/>
+                <field name="embarcacion_id"/>
+                <field name="criticidad"/>
+                <field name="fecha_limite"/>
+                <field name="limite_horas"/>
+                <field name="estado"/>
+                <field name="motivo"/>
+                <field name="responsable_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_tarea_form" model="ir.ui.view">
+        <field name="name">flota.mantenimiento.preventivo.form</field>
+        <field name="model">flota.mantenimiento.preventivo</field>
+        <field name="arch" type="xml">
+            <form string="Tarea preventiva">
+                <header>
+                    <button name="action_marcar_realizado" type="object"
+                            string="Marcar realizado hoy"
+                            class="btn-primary"/>
+                    <field name="estado" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="embarcacion_id"/>
+                        <field name="criticidad"/>
+                        <field name="responsable_id"/>
+                    </group>
+                    <group string="Intervalos y límites">
+                        <field name="intervalo_dias"/>
+                        <field name="intervalo_horas"/>
+                        <field name="ultima_fecha"/>
+                        <field name="horas_ultimo"/>
+                        <field name="fecha_limite"/>
+                        <field name="limite_horas"/>
+                        <field name="motivo"/>
+                    </group>
+                    <group string="Notas">
+                        <field name="notas" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tarea_search" model="ir.ui.view">
+        <field name="name">flota.mantenimiento.preventivo.search</field>
+        <field name="model">flota.mantenimiento.preventivo</field>
+        <field name="arch" type="xml">
+            <search string="Buscar tareas">
+                <field name="name"/>
+                <field name="embarcacion_id"/>
+                <filter name="vencidas" string="Vencidas"
+                        domain="[('estado', '=', 'vencido')]"/>
+                <filter name="proximas" string="Próximas a vencer"
+                        domain="[('estado', '=', 'proximo')]"/>
+                <filter name="criticas" string="Críticas"
+                        domain="[('criticidad', '=', 'critica')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_embarcaciones" model="ir.actions.act_window">
+        <field name="name">Embarcaciones</field>
+        <field name="res_model">flota.embarcacion</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_tareas" model="ir.actions.act_window">
+        <field name="name">Mantenimiento preventivo</field>
+        <field name="res_model">flota.mantenimiento.preventivo</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_tarea_search"/>
+    </record>
+
+    <menuitem id="menu_flota_root" name="Flota" sequence="90"/>
+    <menuitem id="menu_tareas" name="Mantenimiento preventivo"
+              parent="menu_flota_root" action="action_tareas" sequence="10"/>
+    <menuitem id="menu_embarcaciones" name="Embarcaciones"
+              parent="menu_flota_root" action="action_embarcaciones"
+              sequence="20"/>
+</odoo>
