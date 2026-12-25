@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_flota_embarcacion,flota.embarcacion,model_flota_embarcacion,base.group_user,1,1,1,1
+access_flota_mantenimiento_preventivo,flota.mantenimiento.preventivo,model_flota_mantenimiento_preventivo,base.group_user,1,1,1,1
