@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="embarcacion_ejemplo_1" model="flota.embarcacion">
+        <field name="name">Pesquero Ejemplo</field>
+        <field name="matricula">EJ-001</field>
+        <field name="tipo">pesquero</field>
+        <field name="horas_motor">510</field>
+    </record>
+    <record id="embarcacion_ejemplo_2" model="flota.embarcacion">
+        <field name="name">Remolcador Ejemplo</field>
+        <field name="matricula">EJ-002</field>
+        <field name="tipo">remolcador</field>
+        <field name="horas_motor">300</field>
+    </record>
+
+    <record id="tarea_aceite" model="flota.mantenimiento.preventivo">
+        <field name="name">Cambio de aceite y filtros</field>
+        <field name="embarcacion_id" ref="embarcacion_ejemplo_1"/>
+        <field name="criticidad">alta</field>
+        <field name="intervalo_dias">90</field>
+        <field name="intervalo_horas">250</field>
+        <field name="ultima_fecha">2026-10-01</field>
+        <field name="horas_ultimo">250</field>
+    </record>
+    <record id="tarea_bomba_achique" model="flota.mantenimiento.preventivo">
+        <field name="name">Revisión de bomba de achique</field>
+        <field name="embarcacion_id" ref="embarcacion_ejemplo_1"/>
+        <field name="criticidad">critica</field>
+        <field name="intervalo_dias">90</field>
+        <field name="intervalo_horas">250</field>
+        <field name="ultima_fecha">2026-10-06</field>
+        <field name="horas_ultimo">250</field>
+        <field name="notas">Probar arranque automático y alarma de nivel alto.</field>
+    </record>
+    <record id="tarea_extintores" model="flota.mantenimiento.preventivo">
+        <field name="name">Inspección de extintores</field>
+        <field name="embarcacion_id" ref="embarcacion_ejemplo_2"/>
+        <field name="criticidad">critica</field>
+        <field name="intervalo_dias">180</field>
+        <field name="intervalo_horas">0</field>
+        <field name="ultima_fecha">2026-12-01</field>
+        <field name="horas_ultimo">250</field>
+    </record>
+</odoo>
