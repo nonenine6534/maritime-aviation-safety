@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ubicacion_tree" model="ir.ui.view">
+        <field name="name">inventario.ubicacion.tree</field>
+        <field name="model">inventario.ubicacion</field>
+        <field name="arch" type="xml">
+            <tree string="Ubicaciones">
+                <field name="name"/>
+                <field name="tipo"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_ubicacion_form" model="ir.ui.view">
+        <field name="name">inventario.ubicacion.form</field>
+        <field name="model">inventario.ubicacion</field>
+        <field name="arch" type="xml">
+            <form string="Ubicación">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="tipo"/>
+                    </group>
+                    <notebook>
+                        <page string="Equipos y repuestos">
+                            <field name="equipo_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="categoria"/>
+                                    <field name="stock"/>
+                                    <field name="stock_minimo"/>
+                                    <field name="fecha_vencimiento"/>
+                                    <field name="estado"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_equipo_tree" model="ir.ui.view">
+        <field name="name">inventario.equipo.seguridad.tree</field>
+        <field name="model">inventario.equipo.seguridad</field>
+        <field name="arch" type="xml">
+            <tree string="Equipos de seguridad y repuestos"
+                  decoration-danger="estado in ('vencido', 'bajo_minimo')"
+                  decoration-warning="estado == 'por_vencer'">
+                <field name="name"/>
+                <field name="codigo"/>
+                <field name="categoria"/>
+                <field name="ubicacion_id"/>
+                <field name="criticidad"/>
+                <field name="stock"/>
+                <field name="stock_minimo"/>
+                <field name="fecha_vencimiento"/>
+                <field name="estado"/>
+                <field name="motivo"/>
+                <field name="a_reponer"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_equipo_form" model="ir.ui.view">
+        <field name="name">inventario.equipo.seguridad.form</field>
+        <field name="model">inventario.equipo.seguridad</field>
+        <field name="arch" type="xml">
+            <form string="Equipo de seguridad / repuesto">
+                <header>
+                    <button name="action_registrar_entrada" type="object"
+                            string="Entrada +1" class="btn-primary"/>
+                    <button name="action_registrar_salida" type="object"
+                            string="Salida -1"/>
+                    <field name="estado" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="codigo"/>
+                        <field name="categoria"/>
+                        <field name="ubicacion_id"/>
+                        <field name="criticidad"/>
+                        <field name="responsable_id"/>
+                    </group>
+                    <group string="Stock y vencimiento">
+                        <field name="stock"/>
+                        <field name="stock_minimo"/>
+                        <field name="fecha_vencimiento"/>
+                        <field name="faltante"/>
+                        <field name="a_reponer"/>
+                        <field name="motivo"/>
+                    </group>
+                    <group string="Notas">
+                        <field name="notas" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_equipo_search" model="ir.ui.view">
+        <field name="name">inventario.equipo.seguridad.search</field>
+        <field name="model">inventario.equipo.seguridad</field>
+        <field name="arch" type="xml">
+            <search string="Buscar equipos">
+                <field name="name"/>
+                <field name="codigo"/>
+                <field name="ubicacion_id"/>
+                <filter name="vencidos" string="Vencidos"
+                        domain="[('estado', '=', 'vencido')]"/>
+                <filter name="bajo_minimo" string="Bajo el mínimo"
+                        domain="[('estado', '=', 'bajo_minimo')]"/>
+                <filter name="por_vencer" string="Por vencer"
+                        domain="[('estado', '=', 'por_vencer')]"/>
+                <filter name="criticos" string="Críticos"
+                        domain="[('criticidad', '=', 'critica')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ubicaciones" model="ir.actions.act_window">
+        <field name="name">Ubicaciones</field>
+        <field name="res_model">inventario.ubicacion</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_equipos" model="ir.actions.act_window">
+        <field name="name">Equipos de seguridad y repuestos</field>
+        <field name="res_model">inventario.equipo.seguridad</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_equipo_search"/>
+    </record>
+
+    <menuitem id="menu_inventario_root" name="Seguridad" sequence="91"/>
+    <menuitem id="menu_equipos" name="Equipos y repuestos"
+              parent="menu_inventario_root" action="action_equipos"
+              sequence="10"/>
+    <menuitem id="menu_ubicaciones" name="Ubicaciones"
+              parent="menu_inventario_root" action="action_ubicaciones"
+              sequence="20"/>
+</odoo>
