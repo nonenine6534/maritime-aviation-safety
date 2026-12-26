@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_inventario_ubicacion,inventario.ubicacion,model_inventario_ubicacion,base.group_user,1,1,1,1
+access_inventario_equipo_seguridad,inventario.equipo.seguridad,model_inventario_equipo_seguridad,base.group_user,1,1,1,1
