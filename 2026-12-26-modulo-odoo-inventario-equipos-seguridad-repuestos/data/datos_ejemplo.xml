@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ubicacion_almacen" model="inventario.ubicacion">
+        <field name="name">Almacén central (ejemplo)</field>
+        <field name="tipo">almacen</field>
+    </record>
+    <record id="ubicacion_pesquero" model="inventario.ubicacion">
+        <field name="name">Pesquero Ejemplo</field>
+        <field name="tipo">embarcacion</field>
+    </record>
+
+    <record id="equipo_chalecos" model="inventario.equipo.seguridad">
+        <field name="name">Chalecos salvavidas</field>
+        <field name="codigo">SEG-CH-01</field>
+        <field name="categoria">salvavidas</field>
+        <field name="ubicacion_id" ref="ubicacion_pesquero"/>
+        <field name="criticidad">critica</field>
+        <field name="stock">12</field>
+        <field name="stock_minimo">10</field>
+        <field name="fecha_vencimiento">2026-11-30</field>
+        <field name="notas">Inspección vencida: no salir a faenar hasta renovar.</field>
+    </record>
+    <record id="equipo_extintores" model="inventario.equipo.seguridad">
+        <field name="name">Extintores CO2 5 kg</field>
+        <field name="codigo">SEG-EX-05</field>
+        <field name="categoria">incendio</field>
+        <field name="ubicacion_id" ref="ubicacion_almacen"/>
+        <field name="criticidad">critica</field>
+        <field name="stock">2</field>
+        <field name="stock_minimo">6</field>
+        <field name="fecha_vencimiento">2027-06-30</field>
+    </record>
+    <record id="equipo_bengalas" model="inventario.equipo.seguridad">
+        <field name="name">Bengalas de mano rojas</field>
+        <field name="codigo">SEG-BE-02</field>
+        <field name="categoria">senalizacion</field>
+        <field name="ubicacion_id" ref="ubicacion_pesquero"/>
+        <field name="criticidad">alta</field>
+        <field name="stock">8</field>
+        <field name="stock_minimo">6</field>
+        <field name="fecha_vencimiento">2027-01-15</field>
+    </record>
+    <record id="equipo_botiquin" model="inventario.equipo.seguridad">
+        <field name="name">Botiquín de primeros auxilios</field>
+        <field name="codigo">SEG-ME-01</field>
+        <field name="categoria">medico</field>
+        <field name="ubicacion_id" ref="ubicacion_pesquero"/>
+        <field name="criticidad">alta</field>
+        <field name="stock">2</field>
+        <field name="stock_minimo">1</field>
+        <field name="fecha_vencimiento">2027-09-30</field>
+    </record>
+    <record id="equipo_impulsor" model="inventario.equipo.seguridad">
+        <field name="name">Impulsor de bomba de achique (repuesto)</field>
+        <field name="codigo">REP-BA-03</field>
+        <field name="categoria">repuesto</field>
+        <field name="ubicacion_id" ref="ubicacion_almacen"/>
+        <field name="criticidad">critica</field>
+        <field name="stock">3</field>
+        <field name="stock_minimo">2</field>
+    </record>
+</odoo>
