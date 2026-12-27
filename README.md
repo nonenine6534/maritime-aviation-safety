@@ -27,3 +27,5 @@ Daily safety software projects for ships and aircraft — collision avoidance, a
 | 2026-12-25 | [Módulo Odoo de mantenimiento preventivo de flota](2026-12-25-modulo-odoo-mantenimiento-preventivo-flota/) | Python (Odoo) | Programa el mantenimiento preventivo de embarcaciones por fecha y horas de motor y avisa antes de que venza una tarea crítica. |
 
 | 2026-12-26 | [Módulo Odoo de inventario de equipos de seguridad y repuestos](2026-12-26-modulo-odoo-inventario-equipos-seguridad-repuestos/) | Python (Odoo) | Controla stock mínimo y vencimiento de chalecos, extintores, bengalas y repuestos críticos, con sugerencia de reposición. |
+| 2026-12-27 | [Monitor de presión de cabina y oxígeno suplementario](2026-12-27-monitor-presion-cabina-oxigeno/) | TypeScript | Vigila la altitud de cabina, detecta descompresiones, estima el tiempo útil de conciencia y los minutos de oxígeno. |
+
