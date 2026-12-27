@@ -25,7 +25,6 @@ Daily safety software projects for ships and aircraft — collision avoidance, a
 | 2026-12-23 | [Calculadora de riesgo de fatiga de tripulaciones](2026-12-23-calculadora-riesgo-fatiga-tripulaciones/) | JavaScript | Estima el riesgo de fatiga de un tripulante (0-100) y comprueba los mínimos de descanso STCW. 
 | 2026-12-24 | [Calculadora de carga y centrado de avión](2026-12-24-calculadora-carga-centrado-avion/) | C++ | Comprueba pesos máximos y centro de gravedad (ZFW/TOW/LW) antes del despegue. |
 | 2026-12-25 | [Módulo Odoo de mantenimiento preventivo de flota](2026-12-25-modulo-odoo-mantenimiento-preventivo-flota/) | Python (Odoo) | Programa el mantenimiento preventivo de embarcaciones por fecha y horas de motor y avisa antes de que venza una tarea crítica. |
-
 | 2026-12-26 | [Módulo Odoo de inventario de equipos de seguridad y repuestos](2026-12-26-modulo-odoo-inventario-equipos-seguridad-repuestos/) | Python (Odoo) | Controla stock mínimo y vencimiento de chalecos, extintores, bengalas y repuestos críticos, con sugerencia de reposición. |
 | 2026-12-27 | [Monitor de presión de cabina y oxígeno suplementario](2026-12-27-monitor-presion-cabina-oxigeno/) | TypeScript | Vigila la altitud de cabina, detecta descompresiones, estima el tiempo útil de conciencia y los minutos de oxígeno. |
 
