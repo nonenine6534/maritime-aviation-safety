@@ -31,3 +31,5 @@ Daily safety software projects for ships and aircraft — collision avoidance, a
 | 2026-12-29 | [Detector de cizalladura de viento (windshear)](2026-12-29-detector-cizalladura-viento/) | JavaScript | Detecta cizalladura y microburst en despegue y aterrizaje por pérdida de viento de frente y corriente descendente, y recomienda frustrar, escapar o demorar el despegue. |
 | 2026-12-30 | [Alarma de inundación de compartimentos con estimación de escora](2026-12-30-alarma-inundacion-compartimentos/) | C++ | Estima el caudal de una vía de agua, la escora tras avería y el tiempo hasta el estado crítico para actuar antes del vuelco.  |
 | 2026-12-31 | [Verificador de distancia de despegue y aterrizaje en pista contaminada](2026-12-31-verificador-distancia-pista-contaminada/) | TypeScript | Corrige la distancia de despegue/aterrizaje por estado de pista (RWYCC), viento, pendiente y masa, y avisa si no cabe en la pista disponible. |
+| 2027-01-01 | [Calculadora de ventana de marea y resguardo bajo quilla (UKC)](2027-01-01-ventana-marea-resguardo-quilla/) | Python | Ventanas seguras de entrada a puerto según marea, calado y squat, para evitar varadas. |
+
